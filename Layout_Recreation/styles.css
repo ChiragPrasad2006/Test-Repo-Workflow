@@ -1,0 +1,60 @@
+body {
+  margin: 0;
+  background-color: #f4f4f4;
+  color: #333333;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  padding: 18px 8%;
+  display: flex;
+  gap: 24px;
+  background-color: #ffffff;
+}
+
+.navbar a {
+  color: #333333;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  color: #6758c9;
+}
+
+main {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.intro {
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  padding: 20px;
+  border-radius: 8px;
+  background-color: #ffffff;
+}
+
+.about {
+  margin-top: 35px;
+}
+
+footer {
+  padding: 15px;
+  color: #666666;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
