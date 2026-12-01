@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My To-Do List</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="todo-app">
+    <header class="page-header">
+      <p class="eyebrow">A little organized</p>
+      <h1>To-Do List</h1>
+      <p class="intro">Write down what you need to do</p>
+    </header>
+
+    <section class="todo-section" aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading">Today's tasks</h2>
+
+      <form id="todo-form" class="todo-form">
+        <label for="task-input">New task</label>
+        <div class="form-controls">
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            placeholder="Anything you need to do.."
+            autocomplete="off"
+            required
+          >
+          <button type="submit">Add task</button>
+        </div>
+      </form>
+
+      <p id="task-count" class="task-count" aria-live="polite">0 tasks left</p>
+      <p id="empty-message" class="empty-message">Nothing yet. Add a task to get started.</p>
+      <ul id="task-list" class="task-list" aria-label="To-do items"></ul>
+    </section>
+  </main>
+
+  <script>
+    const todoForm = document.querySelector('#todo-form');
+    const taskInput = document.querySelector('#task-input');
+    const taskList = document.querySelector('#task-list');
+    const taskCount = document.querySelector('#task-count');
+    const emptyMessage = document.querySelector('#empty-message');
+
+    function updateTaskCount() {
+      const remainingTasks = taskList.querySelectorAll('.task-checkbox:not(:checked)').length;
+      taskCount.textContent = `${remainingTasks} ${remainingTasks === 1 ? 'task' : 'tasks'} left`;
+      emptyMessage.hidden = taskList.children.length > 0;
+    }
+
+    todoForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const taskText = taskInput.value.trim();
+
+      if (taskText === '') {
+        taskInput.focus();
+        return;
+      }
+
+      const taskItem = document.createElement('li');
+      taskItem.className = 'task-item';
+
+      const checkbox = document.createElement('input');
+      checkbox.className = 'task-checkbox';
+      checkbox.type = 'checkbox';
+      checkbox.setAttribute('aria-label', `Complete ${taskText}`);
+
+      const taskLabel = document.createElement('span');
+      taskLabel.className = 'task-text';
+      taskLabel.textContent = taskText;
+
+      const deleteButton = document.createElement('button');
+      deleteButton.className = 'delete-button';
+      deleteButton.type = 'button';
+      deleteButton.dataset.action = 'delete';
+      deleteButton.setAttribute('aria-label', `Delete ${taskText}`);
+      deleteButton.textContent = 'Delete';
+
+      taskItem.append(checkbox, taskLabel, deleteButton);
+      taskList.append(taskItem);
+      taskInput.value = '';
+      taskInput.focus();
+      updateTaskCount();
+    });
+
+    taskList.addEventListener('change', (event) => {
+      if (event.target.matches('.task-checkbox')) {
+        const taskItem = event.target.closest('.task-item');
+        taskItem.classList.toggle('completed', event.target.checked);
+        updateTaskCount();
+      }
+    });
+
+    taskList.addEventListener('click', (event) => {
+      const deleteButton = event.target.closest('button[data-action="delete"]');
+
+      if (deleteButton) {
+        deleteButton.closest('.task-item').remove();
+        updateTaskCount();
+      }
+    });
+  </script>
+</body>
+</html>
