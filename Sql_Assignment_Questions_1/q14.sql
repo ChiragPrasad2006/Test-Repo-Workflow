@@ -1,3 +1,4 @@
+use sql_assignment_1;
 select
     Dept.Dname,
     sum(Emp.Sal) as Total_Salary

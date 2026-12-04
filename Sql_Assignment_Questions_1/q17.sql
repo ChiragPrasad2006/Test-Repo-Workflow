@@ -1,3 +1,4 @@
+use sql_assignment_1;
 select
     Dept.Loc,
     count(Emp.EmpNo) as Employee_Count

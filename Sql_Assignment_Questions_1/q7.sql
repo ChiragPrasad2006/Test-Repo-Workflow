@@ -1,3 +1,4 @@
+use sql_assignment_1;
 create table Student (
     Student_ID int primary key,
     Student_Name varchar(100),

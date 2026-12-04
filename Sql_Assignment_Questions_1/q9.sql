@@ -1,3 +1,4 @@
+use sql_assignment_1;
 select
     min(Sal) as Minimum_Salary,
     max(Sal) as Maximum_Salary,

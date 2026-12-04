@@ -1,3 +1,4 @@
+use sql_assignment_1;
 select
     employee.Ename as Employee_Name,
     manager.Ename as Manager_Name
