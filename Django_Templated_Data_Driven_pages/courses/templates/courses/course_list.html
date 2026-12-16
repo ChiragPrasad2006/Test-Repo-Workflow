@@ -1,0 +1,25 @@
+{% extends "courses/base.html" %}
+
+{% block title %}Courses | Course Tracker{% endblock %}
+
+{% block content %}
+    <h1>Courses</h1>
+    <p>Select a course to see its modules and progress.</p>
+
+    <section>
+        {% for course in courses %}
+            <article class="course">
+                {% if course.difficulty == "beginner" %}
+                    <strong class="beginner">Beginner</strong>
+                {% else %}
+                    <strong class="intermediate">Intermediate</strong>
+                {% endif %}
+                <h2><a href="{{ course.get_absolute_url }}">{{ course.title }}</a></h2>
+                <p>{{ course.summary|truncatewords:12 }}</p>
+                <p>{{ course.estimated_hours }} hours</p>
+            </article>
+        {% empty %}
+            <p>No courses available.</p>
+        {% endfor %}
+    </section>
+{% endblock %}

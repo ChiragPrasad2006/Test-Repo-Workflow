@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Course Tracker{% endblock %}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+            margin: 20px;
+        }
+
+        header, main, footer {
+            margin: 0 auto;
+            max-width: 700px;
+        }
+
+        header, footer {
+            padding: 10px 0;
+        }
+
+        header {
+            border-bottom: 1px solid #ccc;
+        }
+
+        footer {
+            border-top: 1px solid #ccc;
+            color: #555;
+            margin-top: 24px;
+        }
+
+        .course {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+
+        .beginner {
+            color: #17613a;
+        }
+
+        .intermediate {
+            color: #79500a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'course_list' %}">Course Tracker</a>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>Course &amp; Module Tracker</footer>
+</body>
+</html>

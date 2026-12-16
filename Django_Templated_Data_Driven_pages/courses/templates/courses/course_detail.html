@@ -1,0 +1,42 @@
+{% extends "courses/base.html" %}
+
+{% block title %}{{ course.title }} | Course Tracker{% endblock %}
+
+{% block content %}
+    <p><a href="{% url 'course_list' %}">Back to courses</a></p>
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.summary }}</p>
+
+    <p>
+        Difficulty:
+        {% if course.difficulty == "beginner" %}
+            <strong class="beginner">Beginner</strong>
+        {% else %}
+            <strong class="intermediate">Intermediate</strong>
+        {% endif %}
+    </p>
+    <p>Estimated time: {{ course.estimated_hours }} hours</p>
+    <p>Completion: {{ course.progress.get_status_display }}</p>
+
+    <section>
+        <h2>Syllabus</h2>
+        <ul>
+            {% for module in course.modules.all %}
+                <li>{{ module.title }}</li>
+            {% empty %}
+                <li>The syllabus has not been added yet.</li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section>
+        <h2>Prerequisites</h2>
+        <ul>
+            {% for prerequisite in course.prerequisites.all %}
+                <li><a href="{{ prerequisite.get_absolute_url }}">{{ prerequisite.title }}</a></li>
+            {% empty %}
+                <li>No prerequisites.</li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}
