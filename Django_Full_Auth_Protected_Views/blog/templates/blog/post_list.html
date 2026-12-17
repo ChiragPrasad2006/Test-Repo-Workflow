@@ -1,0 +1,21 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Posts | Simple Blog{% endblock %}
+
+{% block content %}
+    <h1>Blog posts</h1>
+
+    {% for post in posts %}
+        <article>
+            <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+            <p>By {{ post.author }} | {{ post.get_status_display }}</p>
+            <p>{{ post.content|truncatewords:20 }}</p>
+            {% if user == post.author %}
+                <a href="{% url 'post_edit' post.pk %}">Edit</a>
+                <a href="{% url 'post_delete' post.pk %}">Delete</a>
+            {% endif %}
+        </article>
+    {% empty %}
+        <p>No posts have been added.</p>
+    {% endfor %}
+{% endblock %}
