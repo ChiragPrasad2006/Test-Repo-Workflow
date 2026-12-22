@@ -1,0 +1,15 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Delete Post | Simple Blog{% endblock %}
+
+{% block content %}
+    <h1>Delete post</h1>
+    <p>Are you sure you want to delete "{{ post.title }}"?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Yes, delete this post</button>
+    </form>
+
+    <p><a href="{{ post.get_absolute_url }}">Cancel</a></p>
+{% endblock %}
