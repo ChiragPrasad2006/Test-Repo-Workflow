@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Simple Blog{% endblock %}</title>
+    <style>
+        body {
+            max-width: 760px;
+            margin: 32px auto;
+            padding: 0 24px;
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: #1f2328;
+            background-color: #f7f7f5;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            border-bottom: 1px solid #d8d8d4;
+            padding: 12px 0;
+            margin-bottom: 24px;
+        }
+
+        .nav-left,
+        .nav-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        nav button {
+            background: #ffffff;
+            border-color: #cfcfca;
+            color: #1f2328;
+            padding: 6px 12px;
+        }
+
+        nav button:hover:not(:disabled) {
+            background: #efefe9;
+        }
+
+        nav a {
+            color: #1f2328;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #2f5d50;
+        }
+
+        article {
+            background: #ffffff;
+            border: 1px solid #e2e2de;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        article h2,
+        article h3 {
+            margin: 0 0 8px 0;
+            font-weight: 600;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            font-weight: 500;
+            color: #3a3f45;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px 12px;
+            border: 1px solid #cfcfca;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1f2328;
+            font: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus,
+        button:focus {
+            outline: 2px solid #2f5d50;
+            outline-offset: 2px;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: 1px solid #cfcfca;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1f2328;
+            font: inherit;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        button:hover:not(:disabled) {
+            background: #efefe9;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        button[type="submit"],
+        .btn-primary {
+            background: #2f5d50;
+            border-color: #2f5d50;
+            color: #ffffff;
+        }
+
+        button[type="submit"]:hover:not(:disabled),
+        .btn-primary:hover:not(:disabled) {
+            background: #264c41;
+        }
+
+        .status-banner {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            background: #efefe9;
+            color: #1f2328;
+            border: 1px solid #d8d8d4;
+        }
+
+        .status-banner:empty {
+            display: none;
+        }
+
+        .status-banner.error {
+            background: #f9ecec;
+            border-color: #e2b8b8;
+            color: #7a2626;
+        }
+
+        .status-banner.success {
+            background: #edf4f0;
+            border-color: #b7d1c3;
+            color: #224738;
+        }
+
+        .panel {
+            background: #ffffff;
+            border: 1px solid #e2e2de;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .toolbar input,
+        .toolbar select {
+            flex: 1 1 180px;
+        }
+
+        .tag-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .tag-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .meta {
+            color: #5c636a;
+            font-size: 0.9rem;
+            margin: 4px 0 12px 0;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .post-header .meta {
+            margin-bottom: 8px;
+        }
+
+        .post-content {
+            margin: 8px 0 0 0;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .form-row > div {
+            flex: 1 1 200px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 16px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <a href="{% url 'post_list' %}">Posts</a>
+            <a href="{% url 'posts_app' %}">Posts UI</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'post_create' %}">Create a post</a>
+            {% endif %}
+        </div>
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+                <span>Hello, {{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

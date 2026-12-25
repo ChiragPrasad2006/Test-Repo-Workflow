@@ -1,0 +1,82 @@
+{% extends "blog/base.html" %}
+{% load static %}
+
+{% block title %}Posts API UI{% endblock %}
+
+{% block content %}
+<div
+    id="posts-app"
+    data-authenticated="{{ user.is_authenticated|yesno:'true,false' }}"
+    data-username="{{ user.username }}"
+>
+    <h1>Blog Posts</h1>
+
+    <div id="status-message" class="status-banner" role="status"></div>
+
+    {% if user.is_authenticated %}
+        <section class="panel">
+            <h2>Create a post</h2>
+            <form id="post-form">
+                {% csrf_token %}
+
+                <label for="title">Title</label>
+                <input id="title" name="title" type="text">
+
+                <label for="slug">Slug</label>
+                <input id="slug" name="slug" type="text">
+
+                <label for="content">Content</label>
+                <textarea id="content" name="content" rows="4"></textarea>
+
+                <div class="form-row">
+                    <div>
+                        <label for="status">Status</label>
+                        <select id="status" name="status">
+                            <option value="draft">Draft</option>
+                            <option value="published">Published</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="category">Category</label>
+                        <select id="category" name="category">
+                            <option value="">No category</option>
+                        </select>
+                    </div>
+                </div>
+
+                <label>Tags</label>
+                <div id="tag-list" class="tag-options"></div>
+
+                <div class="form-actions">
+                    <button id="submit-btn" type="submit">Create post</button>
+                </div>
+            </form>
+        </section>
+    {% else %}
+        <section class="panel">
+            <p><a href="{% url 'login' %}">Log in</a> to create or delete posts.</p>
+        </section>
+    {% endif %}
+
+    <section>
+        <div class="toolbar">
+            <input id="search-input" type="text" placeholder="Search">
+            <select id="status-filter">
+                <option value="">All statuses</option>
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+            </select>
+            <button id="filter-btn" type="button">Apply</button>
+        </div>
+
+        <div id="post-list"></div>
+
+        <div class="pagination">
+            <button id="prev-btn" type="button" disabled>Previous</button>
+            <button id="next-btn" type="button" disabled>Next</button>
+        </div>
+    </section>
+</div>
+
+<script src="{% static 'js/posts.js' %}" defer></script>
+{% endblock %}
